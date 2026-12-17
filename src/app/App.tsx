@@ -86,7 +86,7 @@ const SKILL_CATEGORIES = [
       { name: "Microsoft Azure", desc: "Azure VMs, App Services, Azure AD, AKS, Logic Apps, and DevOps pipelines" },
       { name: "Google Cloud Platform (GCP)", desc: "Compute Engine, Cloud Storage, Cloud Functions, Pub/Sub, and IAM basics" },
       { name: "Oracle Cloud Infrastructure (OCI)", desc: "OCI Compute, VCN, Object Storage, IAM policies, and Load Balancers" },
-      { name: "Multi-Cloud Architecture", desc: "Designing and deploying resilient infrastructure across AWS, Azure, GCP, and OCI simultaneously" },
+      { name: "Multi Cloud Architecture", desc: "Designing and deploying resilient infrastructure across AWS, Azure, GCP, and OCI simultaneously" },
     ],
   },
   {
@@ -98,8 +98,8 @@ const SKILL_CATEGORIES = [
     skills: [
       { name: "GitHub Actions / Jenkins / GitLab CI", desc: "End to end pipeline automation for build, test, and deployment workflows" },
       { name: "Docker", desc: "Application containerization for consistent, portable environments across all stages" },
-      { name: "Kubernetes (EKS, AKS, GKE, OKE)", desc: "Container orchestration enabling auto-scaling and self healing deployments" },
-      { name: "Terraform", desc: "Infrastructure as Code for declarative, version-controlled multi cloud provisioning" },
+      { name: "Kubernetes (EKS, AKS, GKE, OKE)", desc: "Container orchestration enabling auto scaling and self healing deployments" },
+      { name: "Terraform", desc: "Infrastructure as Code for declarative, version controlled multi cloud provisioning" },
       { name: "Ansible", desc: "Agentless configuration management and automated server provisioning" },
       { name: "ArgoCD / GitOps (Helm, Kustomize)", desc: "Declarative, git driven continuous delivery for Kubernetes environments" },
     ],
@@ -112,7 +112,7 @@ const SKILL_CATEGORIES = [
     border: "border-purple-200 dark:border-purple-800",
     skills: [
       { name: "n8n (Workflow Automation)", desc: "Open source tool for building complex multi step business process automations" },
-      { name: "Zapier & Make (Integromat)", desc: "No-code/low-code platforms connecting hundreds of SaaS tools and services" },
+      { name: "Zapier & Make (Integromat)", desc: "No code/low code platforms connecting hundreds of SaaS tools and services" },
       { name: "OpenAI API / LLM Integration", desc: "Building AI powered chatbots, document processors, and intelligent workflows" },
       { name: "Python (FastAPI, scripting)", desc: "Automation scripts, REST APIs, and AI integration for business workflows" },
       { name: "Prompt Engineering", desc: "Designing effective prompts for enterprise AI workflows, ticket routing, and chatbots" },
@@ -157,9 +157,9 @@ const SKILL_CATEGORIES = [
     skills: [
       { name: "Prometheus & Grafana", desc: "Metrics collection, alerting, and visualization dashboards for system health" },
       { name: "ELK Stack (Elasticsearch, Logstash, Kibana)", desc: "Centralized log aggregation, search, and interactive analysis across distributed systems" },
-      { name: "Datadog / Dynatrace (basics)", desc: "APM and full-stack infrastructure monitoring for cloud-native applications" },
-      { name: "CloudWatch / OCI Logging", desc: "Cloud-native monitoring, alerting rules, and log management on AWS and OCI" },
-      { name: "OpenTelemetry", desc: "Vendor-neutral distributed tracing and observability pipeline instrumentation" },
+      { name: "Datadog / Dynatrace (basics)", desc: "APM and full stack infrastructure monitoring for cloud native applications" },
+      { name: "CloudWatch / OCI Logging", desc: "Cloud native monitoring, alerting rules, and log management on AWS and OCI" },
+      { name: "OpenTelemetry", desc: "Vendor neutral distributed tracing and observability pipeline instrumentation" },
     ],
   },
   {
@@ -170,8 +170,8 @@ const SKILL_CATEGORIES = [
     border: "border-red-200 dark:border-red-800",
     skills: [
       { name: "VPN & Network Configuration", desc: "Setting up and troubleshooting VPN connections for secure remote access" },
-      { name: "IAM / RBAC (AWS, Azure, OCI)", desc: "Identity and access management policies and role-based access control enforcement" },
-      { name: "pfSense Firewall", desc: "Open-source firewall and router management for network perimeter security" },
+      { name: "IAM / RBAC (AWS, Azure, OCI)", desc: "Identity and access management policies and role based access control enforcement" },
+      { name: "pfSense Firewall", desc: "Open source firewall and router management for network perimeter security" },
       { name: "DNS, HTTP/S, TCP/IP Networking", desc: "Core protocols for diagnosing and resolving complex connectivity issues" },
       { name: "ITIL v4 Framework", desc: "Service management best practices for incident, problem, change, and asset management" },
     ],
@@ -182,11 +182,11 @@ const SOFT_SKILLS = [
   { name: "Technical Communication", desc: "Translating complex IT concepts into clear, accessible language for all audiences" },
   { name: "Customer Empathy", desc: "Understanding user pain points and delivering support with patience and professionalism" },
   { name: "Problem-Solving", desc: "Structured, analytical approach to diagnosing and resolving technical and operational issues" },
-  { name: "Remote Collaboration", desc: "Effective communication and delivery across distributed, multi-timezone global teams" },
+  { name: "Remote Collaboration", desc: "Effective communication and delivery across distributed, multi timezone global teams" },
   { name: "Time Management", desc: "Prioritizing workloads to consistently meet SLAs and delivery deadlines under pressure" },
-  { name: "Documentation & Knowledge Sharing", desc: "Creating clear runbooks, SOPs, and knowledge-base articles for teams and end-users" },
+  { name: "Documentation & Knowledge Sharing", desc: "Creating clear runbooks, SOPs, and knowledge base articles for teams and end users" },
   { name: "Continuous Learning", desc: "Actively pursuing certifications and staying current with cloud, DevOps, and AI trends" },
-  { name: "Cross-Functional Collaboration", desc: "Working effectively across engineering, operations, and business stakeholder groups" },
+  { name: "Cross Functional Collaboration", desc: "Working effectively across engineering, operations, and business stakeholder groups" },
 ];
 
 const PROJECTS = [
@@ -198,7 +198,7 @@ const PROJECTS = [
     description: "Fully automated CI/CD pipeline for a multi-service application enabling teams to ship with speed and confidence.",
     bullets: [
       "Built Jenkins and GitHub Actions pipelines covering build, test, security scan, and deployment stages",
-      "Containerized 8 microservices with Docker and deployed to Kubernetes (EKS) with zero-downtime rolling updates",
+      "Containerized 8 microservices with Docker and deployed to Kubernetes (EKS) with zero downtime rolling updates",
       "Implemented Terraform for infrastructure provisioning across staging and production environments",
       "Reduced deployment time by 40% and eliminated manual deployment errors through automated gate checks",
       "Integrated automated test gates preventing broken builds from reaching production",
@@ -212,13 +212,13 @@ const PROJECTS = [
     category: "AI Automation",
     categoryColor: "text-purple-700 dark:text-purple-300 bg-purple-100 dark:bg-purple-950/60",
     title: "Intelligent Document Processing & ITSM Automation System",
-    description: "AI-powered document processing system that automates data extraction, validation, and routing for business operations.",
+    description: "AI powered document processing system that automates data extraction, validation, and routing for business operations.",
     bullets: [
       "Integrated OpenAI API for intelligent document classification, data extraction, and ticket routing",
       "Engineered automated routing rules and escalation pathways using n8n and Zapier workflows",
-      "Connected to Jira Service Management for auto-ticket creation from processed documents",
+      "Connected to Jira Service Management for auto ticket creation from processed documents",
       "Reduced manual document handling by 30% and resolved systemic data discrepancies across platforms",
-      "Deployed audit-ready custom reporting dashboards for compliance and operational visibility",
+      "Deployed audit ready custom reporting dashboards for compliance and operational visibility",
     ],
     tech: ["n8n", "Python", "OpenAI API", "Zapier", "Jira", "AWS Lambda"],
     github: "https://github.com/WambuguJoseph-14",
@@ -229,12 +229,12 @@ const PROJECTS = [
     category: "IT Support",
     categoryColor: "text-green-700 dark:text-green-300 bg-green-100 dark:bg-green-950/60",
     title: "Cloud-Based Helpdesk with Automated Escalation",
-    description: "Cloud-based ITSM system with automated ticket routing, SLA monitoring, and multi-channel escalation for a multi-site organisation.",
+    description: "Cloud based ITSM system with automated ticket routing, SLA monitoring, and multi-channel escalation for a multi site organisation.",
     bullets: [
       "Configured Jira Service Management with custom workflows, queues, priorities, and SLA policies",
       "Built automated escalation rules reducing unresolved ticket count by 25% within first month",
       "Integrated email, chat, and phone channels into a single unified support queue",
-      "Created 30+ knowledge-base self-service articles reducing repeat requests by 20%",
+      "Created 30+ knowledge base self service articles reducing repeat requests by 20%",
       "Implemented custom weekly reporting dashboards for service delivery metrics",
     ],
     tech: ["Jira Service Management", "n8n", "Microsoft 365", "Zapier", "Google Workspace"],
@@ -245,13 +245,13 @@ const PROJECTS = [
     id: 4,
     category: "Cloud Engineering",
     categoryColor: "text-blue-700 dark:text-blue-300 bg-blue-100 dark:bg-blue-950/60",
-    title: "Multi-Cloud Infrastructure Deployment & Cost Optimization",
-    description: "Scalable, secure multi-cloud infrastructure strategy across AWS and Azure, optimizing performance and reducing costs.",
+    title: "Multi Cloud Infrastructure Deployment & Cost Optimization",
+    description: "Scalable, secure multi cloud infrastructure strategy across AWS and Azure, optimizing performance and reducing costs.",
     bullets: [
       "Provisioned and managed infrastructure across AWS and Azure using modular Terraform",
       "Implemented RBAC, IAM policies, and secrets management for full security compliance",
-      "Deployed monitoring stack (Prometheus, Grafana, CloudWatch) for end-to-end observability",
-      "Achieved 22% infrastructure cost reduction through right-sizing and S3/Blob lifecycle policies",
+      "Deployed monitoring stack (Prometheus, Grafana, CloudWatch) for end to end observability",
+      "Achieved 22% infrastructure cost reduction through right sizing and S3/Blob lifecycle policies",
       "Documented architecture, runbooks, and disaster recovery procedures for operational handover",
     ],
     tech: ["AWS", "Azure", "Terraform", "Prometheus", "Grafana", "Docker", "Ansible"],
@@ -265,11 +265,11 @@ const PROJECTS = [
     title: "AI-Powered Support Automation for Business Operations",
     description: "Intelligent AI workflows automating IT and business support functions, connecting CRM, ITSM, and cloud platforms.",
     bullets: [
-      "Built AI-driven chatbot for Tier 1 support routing using OpenAI API and webhook integrations",
-      "Automated CRM lead and case workflows in HubSpot and Salesforce via API-first integrations",
-      "Connected Slack and Microsoft Teams for real-time incident alerts and automated escalation",
-      "Reduced L1 manual ticket handling by 40% through intelligent auto-classification",
-      "Built event-driven workflows using n8n connecting 10+ enterprise SaaS platforms",
+      "Built AI driven chatbot for Tier 1 support routing using OpenAI API and webhook integrations",
+      "Automated CRM lead and case workflows in HubSpot and Salesforce via API first integrations",
+      "Connected Slack and Microsoft Teams for real time incident alerts and automated escalation",
+      "Reduced L1 manual ticket handling by 40% through intelligent auto classification",
+      "Built event driven workflows using n8n connecting 10+ enterprise SaaS platforms",
     ],
     tech: ["OpenAI API", "n8n", "HubSpot", "Salesforce", "Slack", "Microsoft Teams", "REST APIs"],
     github: "https://github.com/WambuguJoseph-14",
@@ -280,7 +280,7 @@ const PROJECTS = [
     category: "Cloud Engineering",
     categoryColor: "text-blue-700 dark:text-blue-300 bg-blue-100 dark:bg-blue-950/60",
     title: "Cloud User Lifecycle Management & Remote Support Platform",
-    description: "Remote onboarding, offboarding, and access provisioning across Microsoft 365 and cloud directories for multi-region distributed teams.",
+    description: "Remote onboarding, offboarding, and access provisioning across Microsoft 365 and cloud directories for multi region distributed teams.",
     bullets: [
       "Managed full user lifecycle across Microsoft 365, Azure AD, Google Workspace, OneDrive, and Dropbox",
       "Delivered Tier 1 helpdesk support for Windows and cloud environments across global remote teams",
@@ -303,9 +303,9 @@ const EXPERIENCE = [
     type: "Remote",
     current: true,
     responsibilities: [
-      "Evaluated and annotated LLM outputs against versioned guidelines, checking technical accuracy and flagging errors and ambiguous-sounding but incorrect responses for engineering review",
+      "Evaluated and annotated LLM outputs against versioned guidelines, checking technical accuracy and flagging errors and ambiguous sounding but incorrect responses for engineering review",
       "Delivered Tier 1 and Tier 2 support for internal teams and platform users, documenting clear diagnostic reasoning for each issue",
-      "Independently managed high-volume ticket queues while consistently meeting SLA targets in a fully remote environment",
+      "Independently managed high volume ticket queues while consistently meeting SLA targets in a fully remote environment",
       "Authored internal documentation and FAQs to support onboarding and troubleshooting for distributed remote teams",
     ],
   },
@@ -318,8 +318,8 @@ const EXPERIENCE = [
     current: false,
     responsibilities: [
       "Provided specialised remote technical support for AI platform users, independently resolving hardware, software, and connectivity issues",
-      "Partnered with platform teams to troubleshoot user-facing workflows and system integrations, documenting recurring issues and escalating complex cases with clear diagnostic context",
-      "Managed high-volume queues in a fast-paced environment while meeting or exceeding SLA targets",
+      "Partnered with platform teams to troubleshoot user facing workflows and system integrations, documenting recurring issues and escalating complex cases with clear diagnostic context",
+      "Managed high volume queues in a fast paced environment while meeting or exceeding SLA targets",
       "Authored troubleshooting documentation to improve team onboarding efficiency and speed up resolution",
     ],
   },
@@ -342,13 +342,13 @@ const EXPERIENCE = [
     company: "Baker Tilly Kenya",
     location: "Nairobi, Kenya",
     period: "Aug 2018 to May 2025",
-    type: "Full-time",
+    type: "Full time",
     current: false,
     responsibilities: [
       "Supported 100+ users across multiple branches, resolving 20+ Tier 1 and Tier 2 tickets weekly through root cause and incident analysis",
       "Escalated complex cases to vendors and specialists with complete diagnostic context",
-      "Handled secure onboarding and enforced Active Directory access-rights baselines for consistent user permissions",
-      "Supported remote and hybrid staff through web-based troubleshooting, drive mapping, credential resets, firmware updates, patch management, and endpoint connectivity troubleshooting",
+      "Handled secure onboarding and enforced Active Directory access rights baselines for consistent user permissions",
+      "Supported remote and hybrid staff through web based troubleshooting, drive mapping, credential resets, firmware updates, patch management, and endpoint connectivity troubleshooting",
       "Authored SOPs, user guides, and knowledge-base content documenting the reasoning behind each diagnostic step",
     ],
   },
@@ -360,8 +360,8 @@ const EXPERIENCE = [
     type: "Full-time",
     current: false,
     responsibilities: [
-      "Coordinated workstation provisioning, hardware testing, and peripheral setup across multi-site client deployments, including basic networking troubleshooting",
-      "Performed functional testing and managed high-volume, precision-focused data entry to identify discrepancies and reduce errors",
+      "Coordinated workstation provisioning, hardware testing, and peripheral setup across multi site client deployments, including basic networking troubleshooting",
+      "Performed functional testing and managed high volume, precision focused data entry to identify discrepancies and reduce errors",
     ],
   },
 ];
@@ -397,7 +397,7 @@ function getBotResponse(message: string): string {
     return "Joseph is skilled across multiple domains:\n\n• Cloud: AWS, Azure, GCP, Oracle OCI\n• DevOps: Docker, Kubernetes, Terraform, Jenkins, GitHub Actions\n• AI & Automation: n8n, Zapier, Make, OpenAI API, Python\n• IT Support: Jira, Active Directory, M365, Windows Server, Linux\n• Monitoring: Prometheus, Grafana, ELK Stack\n• Frameworks: ITIL v4, GitOps (ArgoCD)";
   }
   if (msg.includes("project") || msg.includes("built") || msg.includes("portfolio")) {
-    return "Joseph has 6 key projects:\n\n1. CI/CD Pipeline Automation (DevOps), 40% faster deployments\n2. Intelligent Document Processing and ITSM Automation (AI), 30% less manual handling\n3. Cloud-Based Helpdesk System (IT Support), 25% fewer unresolved tickets\n4. Multi-Cloud Infrastructure (Cloud), 22% cost reduction\n5. AI-Powered Business Support Automation (AI)\n6. Cloud User Lifecycle Management (Cloud), 50% faster provisioning\n\nAll linked to: github.com/WambuguJoseph-14";
+    return "Joseph has 6 key projects:\n\n1. CI/CD Pipeline Automation (DevOps), 40% faster deployments\n2. Intelligent Document Processing and ITSM Automation (AI), 30% less manual handling\n3. Cloud Based Helpdesk System (IT Support), 25% fewer unresolved tickets\n4. Multi Cloud Infrastructure (Cloud), 22% cost reduction\n5. AI Powered Business Support Automation (AI)\n6. Cloud User Lifecycle Management (Cloud), 50% faster provisioning\n\nAll linked to: github.com/WambuguJoseph-14";
   }
   if (msg.includes("certif") || msg.includes("qualif") || msg.includes("aws") || msg.includes("cert")) {
     return "Joseph holds 8 professional certifications:\n\n• AWS re/Start Graduate (2026)\n• Oracle Cloud and AI from Coursera (2026)\n• Google Workspace Administrator from Coursera (2025)\n• Google IT Support Professional from Coursera (2025)\n• GenAI for Business Process Automation from SkillUp (2025)\n• Microsoft Azure Cloud Services from Coursera (2024)\n• Google Cloud Digital Leader from Coursera (2022)\n• Cisco CCNA from AFRALTI (2018)";
@@ -406,10 +406,10 @@ function getBotResponse(message: string): string {
     return "You can reach Joseph through:\n\n• WhatsApp: +254 713 333 852\n• Email: wambugu.joseph14@gmail.com\n• Phone: +254 713 333 852\n• LinkedIn: linkedin.com/in/joseph-wambugu/\n• GitHub: github.com/WambuguJoseph-14\n\nHe typically responds within 24 hours and is open to remote opportunities globally.";
   }
   if (msg.includes("devops") || msg.includes("ci/cd") || msg.includes("pipeline") || msg.includes("kubernetes") || msg.includes("docker") || msg.includes("terraform")) {
-    return "Joseph has hands-on DevOps capabilities including:\n\n• CI/CD pipelines: Jenkins, GitHub Actions, GitLab CI\n• Containerization: Docker and Kubernetes (EKS, AKS, GKE, OKE)\n• Infrastructure as Code: Terraform and Ansible\n• GitOps workflows: ArgoCD, Helm, Kustomize\n• Cloud-native CI: AWS CodePipeline, Azure DevOps, OCI DevOps\n\nHe is actively working toward AWS Certified DevOps Engineer and CKA certifications.";
+    return "Joseph has hands on DevOps capabilities including:\n\n• CI/CD pipelines: Jenkins, GitHub Actions, GitLab CI\n• Containerization: Docker and Kubernetes (EKS, AKS, GKE, OKE)\n• Infrastructure as Code: Terraform and Ansible\n• GitOps workflows: ArgoCD, Helm, Kustomize\n• Cloud native CI: AWS CodePipeline, Azure DevOps, OCI DevOps\n\nHe is actively working toward AWS Certified DevOps Engineer and CKA certifications.";
   }
   if (msg.includes("ai") || msg.includes("automation") || msg.includes("n8n") || msg.includes("zapier") || msg.includes("openai")) {
-    return "Joseph specializes in AI automation for business and IT:\n\n• Workflow automation with n8n, Zapier, and Make\n• OpenAI API integration for intelligent document processing\n• AI-driven ticket classification and routing\n• Chatbot development for IT support and customer service\n• Prompt engineering for enterprise AI workflows\n• Python and FastAPI for automation APIs";
+    return "Joseph specializes in AI automation for business and IT:\n\n• Workflow automation with n8n, Zapier, and Make\n• OpenAI API integration for intelligent document processing\n• AI driven ticket classification and routing\n• Chatbot development for IT support and customer service\n• Prompt engineering for enterprise AI workflows\n• Python and FastAPI for automation APIs";
   }
   if (msg.includes("available") || msg.includes("open to") || msg.includes("remote") || msg.includes("job") || msg.includes("opportunit")) {
     return "Yes! Joseph is currently open to new remote opportunities globally. He is particularly interested in roles in:\n\n• DevOps Engineering\n• AI Automation Engineering\n• Cloud Engineering\n• IT Support (L1 and L2)\n\nBased in Nairobi, Kenya, he is fully equipped for remote work with proven experience supporting global teams across multiple time zones.";
@@ -418,7 +418,7 @@ function getBotResponse(message: string): string {
     return "Joseph holds a Bachelor of Science in Computer Science & Mathematics from Catholic University of Eastern Africa (2015). He also earned a Cisco CCNA from AFRALTI (2018), and has since accumulated 7 additional professional certifications in cloud platforms and AI automation.";
   }
   if (msg.includes("location") || msg.includes("based") || msg.includes("nairobi") || msg.includes("kenya")) {
-    return "Joseph is based in Nairobi, Kenya. He has extensive experience working with remote and distributed global teams across different time zones, making him well-suited for fully remote positions anywhere in the world.";
+    return "Joseph is based in Nairobi, Kenya. He has extensive experience working with remote and distributed global teams across different time zones, making him well suited for fully remote positions anywhere in the world.";
   }
   return "Great question! I can help you learn about Joseph's skills, work experience, projects, certifications, contact information, or availability for new roles. What would you like to explore?";
 }
@@ -640,7 +640,7 @@ function HomePage({ setPage }: { setPage: (p: Page) => void }) {
               </div>
 
               <p className="text-base text-muted-foreground leading-relaxed mb-6 max-w-xl">
-                Multi-cloud technology professional with 7+ years of experience spanning DevOps engineering, AI automation, cloud infrastructure, and IT support. Passionate about building scalable systems and delivering exceptional service to global teams.
+                Multi cloud technology professional with 7+ years of experience spanning DevOps engineering, AI automation, cloud infrastructure, and IT support. Passionate about building scalable systems and delivering exceptional service to global teams.
               </p>
 
               <div className="flex flex-wrap gap-1.5 mb-8">
@@ -730,13 +730,13 @@ function HomePage({ setPage }: { setPage: (p: Page) => void }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <p className="text-xs font-bold text-primary uppercase tracking-widest mb-2">Expertise</p>
           <h2 className="text-3xl font-black text-foreground mb-2" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>What I Do</h2>
-          <p className="text-muted-foreground mb-7 max-w-xl text-sm">Combining technical depth with customer-facing experience across four complementary technology domains.</p>
+          <p className="text-muted-foreground mb-7 max-w-xl text-sm">Combining technical depth with customer facing experience across four complementary technology domains.</p>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
               { icon: GitBranch, title: "DevOps Engineering", desc: "CI/CD pipelines, container orchestration, IaC, and automation for faster, more reliable software delivery.", accent: "text-orange-600 dark:text-orange-400", bg: "bg-orange-50 dark:bg-orange-950/30", border: "border-orange-200 dark:border-orange-800" },
               { icon: Bot, title: "AI Automation", desc: "Intelligent workflows using n8n, Zapier, OpenAI API, and Python to automate business and IT operations.", accent: "text-purple-600 dark:text-purple-400", bg: "bg-purple-50 dark:bg-purple-950/30", border: "border-purple-200 dark:border-purple-800" },
-              { icon: Cloud, title: "Cloud Engineering", desc: "Multi-cloud infrastructure on AWS, Azure, GCP, and OCI with security, scalability, and cost optimization.", accent: "text-blue-600 dark:text-blue-400", bg: "bg-blue-50 dark:bg-blue-950/30", border: "border-blue-200 dark:border-blue-800" },
+              { icon: Cloud, title: "Cloud Engineering", desc: "Multi cloud infrastructure on AWS, Azure, GCP, and OCI with security, scalability, and cost optimization.", accent: "text-blue-600 dark:text-blue-400", bg: "bg-blue-50 dark:bg-blue-950/30", border: "border-blue-200 dark:border-blue-800" },
               { icon: Headphones, title: "IT Support (L1 and L2)", desc: "Enterprise helpdesk, ITSM workflows, endpoint security, and remote technical support for distributed teams.", accent: "text-green-600 dark:text-green-400", bg: "bg-green-50 dark:bg-green-950/30", border: "border-green-200 dark:border-green-800" },
             ].map(item => (
               <div key={item.title} className={`${item.bg} ${item.border} border rounded-xl p-5 hover:shadow-sm transition-shadow`}>
@@ -756,7 +756,7 @@ function HomePage({ setPage }: { setPage: (p: Page) => void }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <p className="text-xs font-bold text-primary uppercase tracking-widest mb-2">Multi-Cloud</p>
           <h2 className="text-3xl font-black text-foreground mb-2" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>Cloud Expertise</h2>
-          <p className="text-muted-foreground mb-7 max-w-xl text-sm">Hands-on experience across the four major cloud providers, with a focus on IaC, security, and operational excellence.</p>
+          <p className="text-muted-foreground mb-7 max-w-xl text-sm">Hands on experience across the four major cloud providers, with a focus on IaC, security, and operational excellence.</p>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
@@ -793,13 +793,13 @@ function AboutPage() {
 
             <div className="space-y-4 text-muted-foreground leading-relaxed text-sm">
               <p>
-                I'm <strong className="text-foreground font-semibold">Joseph Wambugu</strong>, a multi-skilled technology professional based in Nairobi, Kenya, with over 7 years of hands-on experience at the intersection of DevOps engineering, AI automation, cloud infrastructure, and enterprise IT support. My journey began with a Bachelor's degree in Computer Science & Mathematics and has since evolved through a series of progressively challenging roles spanning IT administration, cloud migrations, and intelligent automation.
+                I'm <strong className="text-foreground font-semibold">Joseph Wambugu</strong>, a multi skilled technology professional based in Nairobi, Kenya, with over 7 years of hands-on experience at the intersection of DevOps engineering, AI automation, cloud infrastructure, and enterprise IT support. My journey began with a Bachelor's degree in Computer Science & Mathematics and has since evolved through a series of progressively challenging roles spanning IT administration, cloud migrations, and intelligent automation.
               </p>
               <p>
-                What sets me apart is my ability to bridge the gap between technical complexity and human impact. I don't just deploy infrastructure. I design systems that empower people to work more effectively. Whether I'm building a CI/CD pipeline that eliminates manual deployment errors, implementing an AI-powered ticket routing system that cuts resolution times, or providing frontline IT support that keeps a business running at 99% uptime, my focus is always on delivering measurable outcomes.
+                What sets me apart is my ability to bridge the gap between technical complexity and human impact. I don't just deploy infrastructure. I design systems that empower people to work more effectively. Whether I'm building a CI/CD pipeline that eliminates manual deployment errors, implementing an AI powered ticket routing system that cuts resolution times, or providing frontline IT support that keeps a business running at 99% uptime, my focus is always on delivering measurable outcomes.
               </p>
               <p>
-                My multi-cloud experience across <strong className="text-foreground font-semibold">AWS, Azure, Google Cloud Platform, and Oracle Cloud Infrastructure (OCI)</strong> gives me a vendor-agnostic perspective increasingly valuable in today's hybrid enterprise landscape. I believe in choosing the right tool for the job, not simply the most popular one.
+                My multi cloud experience across <strong className="text-foreground font-semibold">AWS, Azure, Google Cloud Platform, and Oracle Cloud Infrastructure (OCI)</strong> gives me a vendor agnostic perspective increasingly valuable in today's hybrid enterprise landscape. I believe in choosing the right tool for the job, not simply the most popular one.
               </p>
               <p>
                 As an <strong className="text-foreground font-semibold">AI Automation Engineer</strong>, I'm actively building intelligent workflows that connect enterprise platforms such as CRMs, ITSM tools, cloud services, and communication channels into cohesive automated systems that reduce manual overhead and improve operational efficiency for businesses of all sizes.
@@ -823,7 +823,7 @@ function AboutPage() {
               <ul className="space-y-3">
                 {[
                   { icon: MapPin, label: "Nairobi, Kenya" },
-                  { icon: Globe, label: "Remote-ready globally" },
+                  { icon: Globe, label: "Remote ready globally" },
                   { icon: Calendar, label: "7+ years in IT" },
                   { icon: Award, label: "8 cloud certifications" },
                   { icon: Users, label: "100+ users supported" },
@@ -958,7 +958,7 @@ function ProjectsPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
         <p className="text-xs font-bold text-primary uppercase tracking-widest mb-3">Work</p>
         <h1 className="text-4xl sm:text-5xl font-black text-foreground mb-3" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>Projects</h1>
-        <p className="text-muted-foreground mb-8 max-w-2xl text-sm">Real-world projects demonstrating technical depth and measurable business impact across DevOps, AI automation, cloud engineering, and IT support.</p>
+        <p className="text-muted-foreground mb-8 max-w-2xl text-sm">Real world projects demonstrating technical depth and measurable business impact across DevOps, AI automation, cloud engineering, and IT support.</p>
 
         <div className="flex flex-wrap gap-2 mb-7">
           {cats.map(cat => (
