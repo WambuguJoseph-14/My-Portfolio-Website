@@ -1,0 +1,232 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DenyPublicS3Access",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": [
+        "s3:PutBucketPolicy",
+        "s3:PutBucketAcl",
+        "s3:PutAccessPointPolicy",
+        "s3:DeleteBucketPolicy"
+      ],
+      "Resource": [
+        "arn:aws:s3:::*",
+        "arn:aws:s3:::*/*"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "s3:ExistingBucketPolicy": "true",
+          "s3:ExistingAccessPointPolicy": "true"
+        }
+      }
+    },
+    {
+      "Sid": "RequireMFAforProductionOperations",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": [
+        "iam:CreateUser",
+        "iam:DeleteUser",
+        "iam:CreateRole",
+        "iam:DeleteRole",
+        "iam:AttachUserPolicy",
+        "iam:AttachRolePolicy",
+        "iam:PutUserPolicy",
+        "iam:PutRolePolicy",
+        "iam:CreateAccessKey",
+        "iam:DeleteAccessKey",
+        "iam:UpdateAssumeRolePolicy",
+        "sts:AssumeRole",
+        "organizations:LeaveOrganization",
+        "organizations:RemoveAccountFromOrganization",
+        "organizations:DeleteOrganizationalUnit",
+        "organizations:DeletePolicy"
+      ],
+      "Resource": [
+        "arn:aws:iam::{ACCOUNT_ID}:user/*",
+        "arn:aws:iam::{ACCOUNT_ID}:role/*",
+        "arn:aws:organizations::{ACCOUNT_ID}:*/ou/*",
+        "arn:aws:organizations::{ACCOUNT_ID}:*/policy/*"
+      ],
+      "Condition": {
+        "Bool": {
+          "aws:MultiFactorAuthPresent": "false"
+        }
+      }
+    },
+    {
+      "Sid": "RequireEncryptionforS3",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": [
+        "s3:PutObject",
+        "s3:PutBucketPolicy",
+        "s3:DeleteBucketPolicy"
+      ],
+      "Resource": [
+        "arn:aws:s3:::*",
+        "arn:aws:s3:::*/*"
+      ],
+      "Condition": {
+        "StringNotEquals": {
+          "s3:x-amz-server-side-encryption": "AES256",
+          "s3:x-amz-server-side-encryption-aws-kms-key-id": "alias/aws/s3",
+          "s3:x-amz-server-side-encryption-context": "*"
+        }
+      }
+    },
+    {
+      "Sid": "RequireEncryptionforEBS",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": [
+        "ec2:CreateVolume",
+        "ec2:CreateSnapshots",
+        "ec2:CopySnapshot"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "Bool": {
+          "ec2:Encrypted": "false"
+        }
+      }
+    },
+    {
+      "Sid": "DenyRegionOutsideAllowedList",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "*",
+      "Resource": "*",
+      "Condition": {
+        "StringNotEquals": {
+          "aws:RequestedRegion": [
+            "us-east-1",
+            "us-east-2",
+            "us-west-2",
+            "eu-west-1"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "DenyIAMPassRoleToDangerousServices",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": [
+        "iam:PassRole"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "iam:PassedToService": [
+            "ec2.amazonaws.com",
+            "ecs.amazonaws.com",
+            "eks.amazonaws.com",
+            "lambda.amazonaws.com",
+            "emr.amazonaws.com",
+            "data pipeline.amazonaws.com"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "DenyWildcardActions",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": [
+        "*"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "iam:PermissionsBoundary": "arn:aws:iam::{ACCOUNT_ID}:policy/permission-boundary-*"
+        }
+      }
+    },
+    {
+      "Sid": "RequireEncryptionforRDS",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": [
+        "rds:CreateDBInstance",
+        "rds:CopyDBSnapshot"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "Bool": {
+          "rds:StorageEncrypted": "false"
+        }
+      }
+    },
+    {
+      "Sid": "DenyAccountModification",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": [
+        "account:DeleteAccount",
+        "account:UpdateAccountName",
+        "account:UpdateAccountEmail"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DenyCloudTrailDisable",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": [
+        "cloudtrail:StopLogging",
+        "cloudtrail:DeleteTrail",
+        "cloudtrail:UpdateTrail"
+      ],
+      "Resource": [
+        "arn:aws:cloudtrail:*:*:trail/*"
+      ]
+    },
+    {
+      "Sid": "DenyGuardDutyDisable",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": [
+        "guardduty:DeleteDetector",
+        "guardduty:UpdateDetector"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DenySecurityHubDisable",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": [
+        "securityhub:DeleteHub",
+        "securityhub:DisableSecurityHub"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DenyKMSKeyDeletion",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": [
+        "kms:ScheduleKeyDeletion",
+        "kms:DeleteAlias",
+        "kms:DisableKey"
+      ],
+      "Resource": [
+        "arn:aws:kms:us-east-1:{ACCOUNT_ID}:key/*"
+      ]
+    },
+    {
+      "Sid": "DenyRootAccountActions",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": [
+        "iam:CreateAccessKey",
+        "iam:DeleteAccountPasswordPolicy",
+        "iam:UpdateAccountPasswordPolicy"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

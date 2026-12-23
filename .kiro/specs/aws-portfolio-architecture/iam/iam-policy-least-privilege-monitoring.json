@@ -1,0 +1,154 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AmplifyReadOnlyAccess",
+      "Effect": "Allow",
+      "Action": [
+        "amplify:GetApp",
+        "amplify:GetBranch",
+        "amplify:ListApps",
+        "amplify:ListBranches",
+        "amplify:GetDeployment",
+        "amplify:ListDeployments",
+        "amplify:GetJob",
+        "amplify:ListJobs"
+      ],
+      "Resource": [
+        "arn:aws:amplify:us-east-1:{ACCOUNT_ID}:apps/{AMPLIFY_APP_ID}",
+        "arn:aws:amplify:us-east-1:{ACCOUNT_ID}:apps/{AMPLIFY_APP_ID}/branches/*",
+        "arn:aws:amplify:us-east-1:{ACCOUNT_ID}:apps/{AMPLIFY_APP_ID}/deployments/*",
+        "arn:aws:amplify:us-east-1:{ACCOUNT_ID}:apps/{AMPLIFY_APP_ID}/jobs/*"
+      ]
+    },
+    {
+      "Sid": "CloudFrontReadOnlyAccess",
+      "Effect": "Allow",
+      "Action": [
+        "cloudfront:GetDistribution",
+        "cloudfront:GetDistributionConfig",
+        "cloudfront:ListDistributions",
+        "cloudfront:GetInvalidation",
+        "cloudfront:ListInvalidations",
+        "cloudfront:GetOriginAccessIdentity",
+        "cloudfront:ListOriginAccessIdentities"
+      ],
+      "Resource": [
+        "arn:aws:cloudfront::{ACCOUNT_ID}:distribution/{CLOUDFRONT_DISTRIBUTION_ID}",
+        "arn:aws:cloudfront::{ACCOUNT_ID}:origin-access-identity/*"
+      ]
+    },
+    {
+      "Sid": "CloudWatchLogsReadOnlyAccess",
+      "Effect": "Allow",
+      "Action": [
+        "logs:DescribeLogGroups",
+        "logs:GetLogGroupFields",
+        "logs:StartQuery",
+        "logs:StopQuery",
+        "logs:GetQueryResults",
+        "logs:GetLogEvents",
+        "logs:FilterLogEvents",
+        "logs:DescribeLogStreams"
+      ],
+      "Resource": [
+        "arn:aws:logs:us-east-1:{ACCOUNT_ID}:log-group:/aws/amplify/{AMPLIFY_APP_ID}/*",
+        "arn:aws:logs:us-east-1:{ACCOUNT_ID}:log-group:/aws/amplify/{AMPLIFY_APP_ID}:log-stream:*",
+        "arn:aws:logs:us-east-1:{ACCOUNT_ID}:log-group:/aws/cloudfront/{CLOUDFRONT_DISTRIBUTION_ID}/*"
+      ]
+    },
+    {
+      "Sid": "CloudWatchMetricsReadOnlyAccess",
+      "Effect": "Allow",
+      "Action": [
+        "cloudwatch:DescribeAlarms",
+        "cloudwatch:ListMetrics",
+        "cloudwatch:GetMetricData",
+        "cloudwatch:GetInsightRuleReport"
+      ],
+      "Resource": [
+        "arn:aws:cloudwatch:us-east-1:{ACCOUNT_ID}:alarm:*",
+        "arn:aws:cloudwatch:us-east-1:{ACCOUNT_ID}:metric:*"
+      ]
+    },
+    {
+      "Sid": "ACMCertificateReadOnlyAccess",
+      "Effect": "Allow",
+      "Action": [
+        "acm:DescribeCertificate",
+        "acm:GetCertificate",
+        "acm:ListCertificates"
+      ],
+      "Resource": [
+        "arn:aws:acm:us-east-1:{ACCOUNT_ID}:certificate/{ACM_CERTIFICATE_ID}"
+      ]
+    },
+    {
+      "Sid": "Route53ReadOnlyAccess",
+      "Effect": "Allow",
+      "Action": [
+        "route53:GetHostedZone",
+        "route53:ListHostedZones",
+        "route53:ListResourceRecordSets",
+        "route53:GetHealthCheck",
+        "route53:ListHealthChecks"
+      ],
+      "Resource": [
+        "arn:aws:route53:::hostedzone/{HOSTED_ZONE_ID}",
+        "arn:aws:route53:::hostedzone/{STAGING_HOSTED_ZONE_ID}"
+      ]
+    },
+    {
+      "Sid": "S3ReadArtifacts",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:GetObjectAcl",
+        "s3:ListBucket"
+      ],
+      "Resource": [
+        "arn:aws:s3:::{AMPLIFY_ARTIFACT_BUCKET_NAME}",
+        "arn:aws:s3:::{AMPLIFY_ARTIFACT_BUCKET_NAME}/*"
+      ]
+    },
+    {
+      "Sid": "IAMReadOnlyAccess",
+      "Effect": "Allow",
+      "Action": [
+        "iam:ListRoles",
+        "iam:ListPolicies",
+        "iam:GetRole",
+        "iam:GetPolicy",
+        "iam:ListAttachedRolePolicies"
+      ],
+      "Resource": [
+        "arn:aws:iam::{ACCOUNT_ID}:role/amplify-*",
+        "arn:aws:iam::{ACCOUNT_ID}:policy/amplify-*"
+      ]
+    },
+    {
+      "Sid": "S3ArtifactLogAccess",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:GetBucketLocation"
+      ],
+      "Resource": [
+        "arn:aws:s3:::{AMPLIFY_LOG_BUCKET_NAME}/*",
+        "arn:aws:s3:::{AMPLIFY_LOG_BUCKET_NAME}"
+      ]
+    },
+    {
+      "Sid": "CloudTrailReadOnlyAccess",
+      "Effect": "Allow",
+      "Action": [
+        "cloudtrail:DescribeTrails",
+        "cloudtrail:GetTrailStatus",
+        "cloudtrail:LookupEvents"
+      ],
+      "Resource": [
+        "arn:aws:cloudtrail:us-east-1:{ACCOUNT_ID}:trail/*"
+      ]
+    }
+  ]
+}

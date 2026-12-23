@@ -1,0 +1,63 @@
+# Amplify Build Specification
+# Joseph Wambugu Portfolio - AWS Deployment Architecture
+
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - echo "Installing dependencies..."
+        - npm ci
+        - echo "Checking for security vulnerabilities..."
+        - npm audit --audit-level=moderate || echo "Security audit completed"
+    build:
+      commands:
+        - echo "Building application..."
+        - npm run build
+        - echo "Verifying build output..."
+        - ls -la dist/
+        - echo "Build completed successfully!"
+  artifacts:
+    baseDirectory: dist
+    files:
+      - '**/*'
+    discard-paths: no
+  cache:
+    paths:
+      - node_modules/**/*
+      - .npm/**/*
+
+# Custom configuration for Amplify
+environment:
+  variables:
+    NODE_VERSION: "20"
+    NPM_CONFIG_LEGACY_PEER_DEPS: "true"
+    NODE_ENV: "production"
+
+# Build settings
+build:
+  environment:
+    COMPUTE_TYPE: BUILD_GENERAL1_SMALL
+    IMAGE: aws/amplify/aws-amplify:14.2.0
+    ENABLE_CODE_SIGNING: false
+    PRIVACY: PUBLIC
+
+# App settings
+app:
+  artifactBasePath: dist
+  frontend:
+    engines:
+      - nodejs
+  customHeaders:
+    - pattern: "**/*"
+      headers:
+        - key: "Cache-Control"
+          value: "max-age=86400, public"
+        - key: "X-Frame-Options"
+          value: "DENY"
+        - key: "X-Content-Type-Options"
+          value: "nosniff"
+        - key: "Referrer-Policy"
+          value: "strict-origin-when-cross-origin"
+        - key: "X-XSS-Protection"
+          value: "1; mode=block"

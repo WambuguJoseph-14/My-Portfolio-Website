@@ -1,0 +1,50 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudWatchLogsWriteAccess",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogGroup",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents",
+        "logs:DescribeLogStreams",
+        "logs:PutRetentionPolicy"
+      ],
+      "Resource": [
+        "arn:aws:logs:*:*:log-group:/aws/amplify/${AMPLIFY_APP_ID}-*",
+        "arn:aws:logs:*:*:log-group:/aws/amplify/${AMPLIFY_APP_ID}-*:log-stream:*"
+      ]
+    },
+    {
+      "Sid": "CloudWatchLogsReadAccess",
+      "Effect": "Allow",
+      "Action": [
+        "logs:DescribeLogGroups",
+        "logs:GetLogGroupFields",
+        "logs:StartQuery",
+        "logs:StopQuery",
+        "logs:GetQueryResults",
+        "logs:GetLogEvents",
+        "logs:FilterLogEvents"
+      ],
+      "Resource": [
+        "arn:aws:logs:*:*:log-group:/aws/amplify/${AMPLIFY_APP_ID}-*",
+        "arn:aws:logs:*:*:log-group:/aws/amplify/${AMPLIFY_APP_ID}-*:log-stream:*"
+      ]
+    },
+    {
+      "Sid": "CloudWatchLogsFilterAccess",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogGroup",
+        "logs:PutMetricFilter",
+        "logs:PutSubscriptionFilter"
+      ],
+      "Resource": [
+        "arn:aws:logs:*:*:log-group:/aws/amplify/${AMPLIFY_APP_ID}-*",
+        "arn:aws:logs:*:*:log-group:/aws/amplify/${AMPLIFY_APP_ID}-*:log-stream:*"
+      ]
+    }
+  ]
+}

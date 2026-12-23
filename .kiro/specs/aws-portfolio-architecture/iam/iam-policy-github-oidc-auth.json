@@ -1,0 +1,52 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "GitHubOIDCAssumeRole",
+      "Effect": "Allow",
+      "Action": [
+        "sts:AssumeRoleWithWebIdentity"
+      ],
+      "Resource": [
+        "arn:aws:iam::{ACCOUNT_ID}:role/amplify-deployment-role-production",
+        "arn:aws:iam::{ACCOUNT_ID}:role/amplify-deployment-role-staging",
+        "arn:aws:iam::{ACCOUNT_ID}:role/amplify-deployment-role-development"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "token.actions.githubusercontent.com:aud": "sts.amazonaws.com"
+        },
+        "StringLike": {
+          "token.actions.githubusercontent.com:sub": [
+            "repo:WambuguJoseph-14/My-Portfolio-Website:ref:refs/heads/main",
+            "repo:WambuguJoseph-14/My-Portfolio-Website:ref:refs/heads/staging",
+            "repo:WambuguJoseph-14/My-Portfolio-Website:ref:refs/heads/development"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "GitHubOIDCAssumeReadOnlyRole",
+      "Effect": "Allow",
+      "Action": [
+        "sts:AssumeRoleWithWebIdentity"
+      ],
+      "Resource": [
+        "arn:aws:iam::{ACCOUNT_ID}:role/amplify-read-only-role-production",
+        "arn:aws:iam::{ACCOUNT_ID}:role/amplify-read-only-role-staging",
+        "arn:aws:iam::{ACCOUNT_ID}:role/amplify-read-only-role-development"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "token.actions.githubusercontent.com:aud": "sts.amazonaws.com"
+        },
+        "StringLike": {
+          "token.actions.githubusercontent.com:sub": [
+            "repo:WambuguJoseph-14/My-Portfolio-Website:ref:refs/heads/main",
+            "repo:WambuguJoseph-14/My-Portfolio-Website:ref:refs/heads/staging"
+          ]
+        }
+      }
+    }
+  ]
+}

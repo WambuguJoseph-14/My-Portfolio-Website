@@ -1,0 +1,143 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AmplifyDeploymentSpecificApp",
+      "Effect": "Allow",
+      "Action": [
+        "amplify:CreateDeployment",
+        "amplify:GetApp",
+        "amplify:GetBranch",
+        "amplify:ListApps",
+        "amplify:ListBranches",
+        "amplify:StartDeployment",
+        "amplify:StopDeployment"
+      ],
+      "Resource": [
+        "arn:aws:amplify:us-east-1:{ACCOUNT_ID}:apps/{AMPLIFY_APP_ID}",
+        "arn:aws:amplify:us-east-1:{ACCOUNT_ID}:apps/{AMPLIFY_APP_ID}/branches/{BRANCH_NAME}"
+      ]
+    },
+    {
+      "Sid": "AmplifyReadSpecificApp",
+      "Effect": "Allow",
+      "Action": [
+        "amplify:GetDeployment",
+        "amplify:ListDeployments",
+        "amplify:GetJob",
+        "amplify:ListJobs"
+      ],
+      "Resource": [
+        "arn:aws:amplify:us-east-1:{ACCOUNT_ID}:apps/{AMPLIFY_APP_ID}",
+        "arn:aws:amplify:us-east-1:{ACCOUNT_ID}:apps/{AMPLIFY_APP_ID}/branches/{BRANCH_NAME}",
+        "arn:aws:amplify:us-east-1:{ACCOUNT_ID}:apps/{AMPLIFY_APP_ID}/deployments/*",
+        "arn:aws:amplify:us-east-1:{ACCOUNT_ID}:apps/{AMPLIFY_APP_ID}/jobs/*"
+      ]
+    },
+    {
+      "Sid": "S3DeploymentBucketAccess",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject",
+        "s3:PutObjectAcl",
+        "s3:GetObject",
+        "s3:GetObjectAcl",
+        "s3:DeleteObject",
+        "s3:ListBucket",
+        "s3:GetBucketLocation"
+      ],
+      "Resource": [
+        "arn:aws:s3:::{AMPLIFY_ARTIFACT_BUCKET_NAME}",
+        "arn:aws:s3:::{AMPLIFY_ARTIFACT_BUCKET_NAME}/*"
+      ]
+    },
+    {
+      "Sid": "CloudFrontInvalidationSpecificDistribution",
+      "Effect": "Allow",
+      "Action": [
+        "cloudfront:CreateInvalidation",
+        "cloudfront:GetInvalidation",
+        "cloudfront:ListInvalidations"
+      ],
+      "Resource": [
+        "arn:aws:cloudfront::{ACCOUNT_ID}:distribution/{CLOUDFRONT_DISTRIBUTION_ID}"
+      ]
+    },
+    {
+      "Sid": "ACMReadSpecificDomain",
+      "Effect": "Allow",
+      "Action": [
+        "acm:DescribeCertificate",
+        "acm:GetCertificate",
+        "acm:ListCertificates"
+      ],
+      "Resource": [
+        "arn:aws:acm:us-east-1:{ACCOUNT_ID}:certificate/{ACM_CERTIFICATE_ID}"
+      ]
+    },
+    {
+      "Sid": "Route53SpecificHostedZones",
+      "Effect": "Allow",
+      "Action": [
+        "route53:GetChange",
+        "route53:GetHostedZone",
+        "route53:ListHostedZones",
+        "route53:ListResourceRecordSets"
+      ],
+      "Resource": [
+        "arn:aws:route53:::hostedzone/{HOSTED_ZONE_ID}",
+        "arn:aws:route53:::hostedzone/{STAGING_HOSTED_ZONE_ID}",
+        "arn:aws:route53:::change/*"
+      ]
+    },
+    {
+      "Sid": "CloudWatchLogsSpecificGroup",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogGroup",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents",
+        "logs:DescribeLogGroups",
+        "logs:FilterLogEvents"
+      ],
+      "Resource": [
+        "arn:aws:logs:us-east-1:{ACCOUNT_ID}:log-group:/aws/amplify/{AMPLIFY_APP_ID}/*",
+        "arn:aws:logs:us-east-1:{ACCOUNT_ID}:log-group:/aws/amplify/{AMPLIFY_APP_ID}:log-stream:*"
+      ]
+    },
+    {
+      "Sid": "IAMPassRoleForAmplify",
+      "Effect": "Allow",
+      "Action": [
+        "iam:PassRole"
+      ],
+      "Resource": "arn:aws:iam::{ACCOUNT_ID}:role/amplify-{BRANCH_NAME}-role",
+      "Condition": {
+        "StringEquals": {
+          "iam:PassedToService": "amplify.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid": "STSAssumeRoleForSession",
+      "Effect": "Allow",
+      "Action": [
+        "sts:AssumeRole",
+        "sts:AssumeRoleWithSAML",
+        "sts:AssumeRoleWithWebIdentity"
+      ],
+      "Resource": [
+        "arn:aws:iam::{ACCOUNT_ID}:role/amplify-{BRANCH_NAME}-role",
+        "arn:aws:iam::{ACCOUNT_ID}:role/amplify-{BRANCH_NAME}-read-only-role"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "sts:RoleSessionName": "github-actions-deploy-*"
+        },
+        "NumericLessThan": {
+          "sts:DurationSeconds": "{SESSION_DURATION_SECONDS}"
+        }
+      }
+    }
+  ]
+}

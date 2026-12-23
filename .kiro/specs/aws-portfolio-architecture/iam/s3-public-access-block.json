@@ -1,0 +1,55 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "BlockPublicPolicy",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": [
+        "s3:PutBucketPolicy",
+        "s3:DeleteBucketPolicy"
+      ],
+      "Resource": [
+        "arn:aws:s3:::{AMPLIFY_ARTIFACT_BUCKET_NAME}",
+        "arn:aws:s3:::amplify-*"
+      ]
+    },
+    {
+      "Sid": "BlockPublicAcls",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": [
+        "s3:PutBucketAcl",
+        "s3:PutObjectAcl"
+      ],
+      "Resource": [
+        "arn:aws:s3:::{AMPLIFY_ARTIFACT_BUCKET_NAME}",
+        "arn:aws:s3:::amplify-*",
+        "arn:aws:s3:::{AMPLIFY_ARTIFACT_BUCKET_NAME}/*",
+        "arn:aws:s3:::amplify-*/*"
+      ]
+    },
+    {
+      "Sid": "BlockPublicAccess",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": [
+        "s3:ListBucket",
+        "s3:GetObject",
+        "s3:PutObject",
+        "s3:DeleteObject"
+      ],
+      "Resource": [
+        "arn:aws:s3:::{AMPLIFY_ARTIFACT_BUCKET_NAME}",
+        "arn:aws:s3:::amplify-*",
+        "arn:aws:s3:::{AMPLIFY_ARTIFACT_BUCKET_NAME}/*",
+        "arn:aws:s3:::amplify-*/*"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:PrincipalType": "Public"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AmplifyDevelopmentAccess",
+      "Effect": "Allow",
+      "Action": [
+        "amplify:GetApp",
+        "amplify:GetBranch",
+        "amplify:CreateApp",
+        "amplify:UpdateApp",
+        "amplify:DeleteApp",
+        "amplify:CreateBranch",
+        "amplify:UpdateBranch",
+        "amplify:DeleteBranch",
+        "amplify:StartDeployment",
+        "amplify:StopDeployment",
+        "amplify:CreateDeployment",
+        "amplify:GenerateAccessLogs",
+        "amplify:ListApps",
+        "amplify:ListBranches",
+        "amplify:ListDeployments"
+      ],
+      "Resource": [
+        "arn:aws:amplify:*:*:apps/${AMPLIFY_APP_ID}-development",
+        "arn:aws:amplify:*:*:apps/${AMPLIFY_APP_ID}-development/branches/*",
+        "arn:aws:amplify:*:*:apps/${AMPLIFY_APP_ID}-development/deployments/*"
+      ]
+    },
+    {
+      "Sid": "CloudFrontDevelopmentAccess",
+      "Effect": "Allow",
+      "Action": [
+        "cloudfront:CreateInvalidation",
+        "cloudfront:GetInvalidation",
+        "cloudfront:ListInvalidations",
+        "cloudfront:ListDistributions",
+        "cloudfront:GetDistribution"
+      ],
+      "Resource": [
+        "arn:aws:cloudfront::{ACCOUNT_ID}:distribution/${CLOUDFRONT_DISTRIBUTION_ID}-development"
+      ]
+    },
+    {
+      "Sid": "S3DevelopmentAccess",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject",
+        "s3:DeleteObject",
+        "s3:ListBucket"
+      ],
+      "Resource": [
+        "arn:aws:s3:::amplify-${AMPLIFY_APP_ID}-development-*",
+        "arn:aws:s3:::amplify-${AMPLIFY_APP_ID}-development-*/*"
+      ]
+    },
+    {
+      "Sid": "Route53DevelopmentAccess",
+      "Effect": "Allow",
+      "Action": [
+        "route53:GetChange",
+        "route53:ChangeResourceRecordSets",
+        "route53:ListResourceRecordSets",
+        "route53:ListHostedZones",
+        "route53:GetHostedZone"
+      ],
+      "Resource": [
+        "arn:aws:route53:::hostedzone/${DEVELOPMENT_HOSTED_ZONE_ID}",
+        "arn:aws:route53:::change/*"
+      ]
+    },
+    {
+      "Sid": "CloudWatchDevelopmentAccess",
+      "Effect": "Allow",
+      "Action": [
+        "logs:DescribeLogGroups",
+        "logs:GetLogGroupFields",
+        "logs:StartQuery",
+        "logs:StopQuery",
+        "logs:GetQueryResults",
+        "logs:GetLogEvents",
+        "logs:FilterLogEvents",
+        "logs:CreateLogGroup",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+      ],
+      "Resource": [
+        "arn:aws:logs:*:*:log-group:/aws/amplify/${AMPLIFY_APP_ID}-development-*",
+        "arn:aws:logs:*:*:log-group:/aws/amplify/${AMPLIFY_APP_ID}-development-*:log-stream:*"
+      ]
+    },
+    {
+      "Sid": "IAMDevelopmentAccess",
+      "Effect": "Allow",
+      "Action": [
+        "iam:PassRole"
+      ],
+      "Resource": [
+        "arn:aws:iam::{ACCOUNT_ID}:role/amplify-development-*"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "iam:PassedToService": "amplify.amazonaws.com"
+        }
+      }
+    }
+  ]
+}

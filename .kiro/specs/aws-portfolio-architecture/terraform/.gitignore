@@ -1,0 +1,37 @@
+# Terraform files
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+terraform.tfvars
+terraform.tfvars.json
+*.auto.tfvars
+
+# Terraform plugins and directories
+.terraform/
+.terraform.lock.hcl
+
+# Local development
+*.local.tfvars
+*.local.tfvars.json
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs
+*.log
+
+# Build artifacts
+dist/
+build/
+
+# Environment files
+.env
+.env.*
+
+# Secrets
+*.key
+*.pem
+secrets/

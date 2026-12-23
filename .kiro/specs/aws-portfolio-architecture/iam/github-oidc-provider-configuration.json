@@ -1,0 +1,29 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "GitHubOIDCProviderConfiguration",
+      "Effect": "Allow",
+      "Action": [
+        "iam:CreateOpenIDConnectProvider",
+        "iam:DeleteOpenIDConnectProvider",
+        "iam:GetOpenIDConnectProvider",
+        "iam:ListOpenIDConnectProviders",
+        "iam:UpdateOpenIDConnectProviderThumbprint"
+      ],
+      "Resource": "arn:aws:iam::{ACCOUNT_ID}:oidc-provider/token.actions.githubusercontent.com"
+    },
+    {
+      "Sid": "STSAssumeRoleWithWebIdentity",
+      "Effect": "Allow",
+      "Action": [
+        "sts:AssumeRoleWithWebIdentity",
+        "sts:AssumeRole"
+      ],
+      "Resource": [
+        "arn:aws:iam::{ACCOUNT_ID}:role/amplify-deployment-role-*",
+        "arn:aws:iam::{ACCOUNT_ID}:role/amplify-read-only-role-*"
+      ]
+    }
+  ]
+}

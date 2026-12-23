@@ -1,0 +1,128 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "Route53HostedZoneManagement",
+      "Effect": "Allow",
+      "Action": [
+        "route53:CreateHostedZone",
+        "route53:DeleteHostedZone",
+        "route53:GetHostedZone",
+        "route53:ListHostedZones",
+        "route53:ListHostedZonesByName",
+        "route53:UpdateHostedZoneComment"
+      ],
+      "Resource": [
+        "arn:aws:route53:::hostedzone/*"
+      ]
+    },
+    {
+      "Sid": "Route53RecordSetManagement",
+      "Effect": "Allow",
+      "Action": [
+        "route53:ChangeResourceRecordSets",
+        "route53:CreateReusableDelegationSet",
+        "route53:DeleteReusableDelegationSet",
+        "route53:GetChange",
+        "route53:GetReusableDelegationSet",
+        "route53:ListChanges",
+        "route53:ListResourceRecordSets",
+        "route53:CreateHealthCheck",
+        "route53:DeleteHealthCheck",
+        "route53:GetHealthCheck",
+        "route53:ListHealthChecks",
+        "route53:UpdateHealthCheck"
+      ],
+      "Resource": [
+        "arn:aws:route53:::hostedzone/*",
+        "arn:aws:route53:::change/*",
+        "arn:aws:route53:::reusabledelegationset/*",
+        "arn:aws:route53:::healthcheck/*"
+      ]
+    },
+    {
+      "Sid": "Route53ResolverManagement",
+      "Effect": "Allow",
+      "Action": [
+        "route53:CreateResolverEndpoint",
+        "route53:DeleteResolverEndpoint",
+        "route53:GetResolverEndpoint",
+        "route53:ListResolverEndpoints",
+        "route53:CreateResolverRule",
+        "route53:DeleteResolverRule",
+        "route53:GetResolverRule",
+        "route53:ListResolverRules",
+        "route53:AssociateResolverRule",
+        "route53:DisassociateResolverRule",
+        "route53:ListResolverRuleAssociations",
+        "route53:ListResolverRules",
+        "route53:ListResolverEndpointIpAddresses"
+      ],
+      "Resource": [
+        "arn:aws:route53:::resolver-endpoint/*",
+        "arn:aws:route53:::resolver-rule/*"
+      ]
+    },
+    {
+      "Sid": "Route53QueryLogging",
+      "Effect": "Allow",
+      "Action": [
+        "route53:CreateQueryLog",
+        "route53:DeleteQueryLog",
+        "route53:GetQueryLog",
+        "route53:ListQueryLogs",
+        "route53:GetQueryLogConfig",
+        "route53:UpdateQueryLogConfig"
+      ],
+      "Resource": [
+        "arn:aws:route53:::querylog/*",
+        "arn:aws:route53:::querylogconfig/*"
+      ]
+    },
+    {
+      "Sid": "CloudWatchLogsForQueryLogging",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogGroup",
+        "logs:PutRetentionPolicy",
+        "logs:DeleteLogGroup",
+        "logs:DescribeLogGroups",
+        "logs:DescribeLogStreams",
+        "logs:GetLogEvents"
+      ],
+      "Resource": [
+        "arn:aws:logs:*:*:log-group:/aws/route53/*",
+        "arn:aws:logs:*:*:log-group:/aws/route53/*:log-stream:*"
+      ]
+    },
+    {
+      "Sid": "Route53Tagging",
+      "Effect": "Allow",
+      "Action": [
+        "route53:CreateTag",
+        "route53:DeleteTag",
+        "route53:GetTag",
+        "route53:ListTags",
+        "route53:UpdateTag"
+      ],
+      "Resource": [
+        "arn:aws:route53:::hostedzone/*",
+        "arn:aws:route53:::healthcheck/*",
+        "arn:aws:route53:::resolver-endpoint/*",
+        "arn:aws:route53:::resolver-rule/*",
+        "arn:aws:route53:::querylog/*",
+        "arn:aws:route53:::querylogconfig/*"
+      ]
+    },
+    {
+      "Sid": "Route53ResolverAccess",
+      "Effect": "Allow",
+      "Action": [
+        "route53:GetResolverRulePolicy",
+        "route53:GetResolverQueryLogConfig",
+        "route53:GetResolverQueryLogConfigPolicy"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

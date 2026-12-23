@@ -1,0 +1,83 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ACMRequestSpecificDomains",
+      "Effect": "Allow",
+      "Action": [
+        "acm:RequestCertificate",
+        "acm:DescribeCertificate",
+        "acm:GetCertificate",
+        "acm:AddTagsToCertificate"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "acm:CertificateAuthorityArn": "arn:aws:acm:us-east-1:{ACCOUNT_ID}:certificate-authority/*",
+          "acm:DomainName": [
+            "josephwambugu.com",
+            "*.josephwambugu.com",
+            "staging.josephwambugu.com",
+            "*.staging.josephwambugu.com"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "ACMListCertificates",
+      "Effect": "Allow",
+      "Action": [
+        "acm:ListCertificates"
+      ],
+      "Resource": [
+        "arn:aws:acm:us-east-1:{ACCOUNT_ID}:certificate/*"
+      ]
+    },
+    {
+      "Sid": "Route53DNSValidationSpecificHostedZone",
+      "Effect": "Allow",
+      "Action": [
+        "route53:ChangeResourceRecordSets",
+        "route53:GetChange",
+        "route53:GetHostedZone",
+        "route53:ListHostedZones",
+        "route53:ListResourceRecordSets"
+      ],
+      "Resource": [
+        "arn:aws:route53:::hostedzone/{HOSTED_ZONE_ID}",
+        "arn:aws:route53:::change/*"
+      ]
+    },
+    {
+      "Sid": "ACMDeleteSpecificCertificate",
+      "Effect": "Allow",
+      "Action": [
+        "acm:DeleteCertificate"
+      ],
+      "Resource": [
+        "arn:aws:acm:us-east-1:{ACCOUNT_ID}:certificate/{ACM_CERTIFICATE_ID}"
+      ]
+    },
+    {
+      "Sid": "ACMResendValidationEmail",
+      "Effect": "Allow",
+      "Action": [
+        "acm:ResendValidationEmail"
+      ],
+      "Resource": [
+        "arn:aws:acm:us-east-1:{ACCOUNT_ID}:certificate/{ACM_CERTIFICATE_ID}"
+      ]
+    },
+    {
+      "Sid": "Route53HealthCheckAccess",
+      "Effect": "Allow",
+      "Action": [
+        "route53:GetHealthCheck",
+        "route53:ListHealthChecks"
+      ],
+      "Resource": [
+        "arn:aws:route53:::healthcheck/*"
+      ]
+    }
+  ]
+}

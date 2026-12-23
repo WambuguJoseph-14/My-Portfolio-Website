@@ -1,0 +1,444 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "IAM Roles and Policies for AWS Amplify Portfolio Deployment - Joseph Wambugu Portfolio",
+  "Parameters": {
+    "AccountID": {
+      "Type": "String",
+      "Description": "AWS Account ID where Amplify will be deployed",
+      "MinLength": "12",
+      "MaxLength": "12"
+    },
+    "RepositoryName": {
+      "Type": "String",
+      "Description": "GitHub repository name (format: owner/repo)",
+      "Default": "WambuguJoseph-14/My-Portfolio-Website"
+    },
+    "Environment": {
+      "Type": "String",
+      "Description": "Deployment environment",
+      "Default": "production",
+      "AllowedValues": ["production", "staging", "development"]
+    },
+    "CloudFrontDistributionId": {
+      "Type": "String",
+      "Description": "CloudFront Distribution ID for cache invalidation",
+      "Default": ""
+    },
+    "HostedZoneId": {
+      "Type": "String",
+      "Description": "Route 53 Hosted Zone ID for DNS validation",
+      "Default": ""
+    }
+  },
+  "Conditions": {
+    "IsProduction": {
+      "Fn::Equals": [
+        {
+          "Ref": "Environment"
+        },
+        "production"
+      ]
+    },
+    "HasCloudFrontDistributionId": {
+      "Fn::Not": [
+        {
+          "Fn::Equals": [
+            {
+              "Ref": "CloudFrontDistributionId"
+            },
+            ""
+          ]
+        }
+      ]
+    },
+    "HasHostedZoneId": {
+      "Fn::Not": [
+        {
+          "Fn::Equals": [
+            {
+              "Ref": "HostedZoneId"
+            },
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  "Resources": {
+    "AmplifyDeploymentRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "RoleName": {
+          "Fn::Sub": "amplify-deployment-role-${Environment}"
+        },
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Federated": {
+                  "Fn::Sub": "arn:aws:iam::${AccountID}:oidc-provider/token.actions.githubusercontent.com"
+                }
+              },
+              "Action": [
+                "sts:AssumeRoleWithWebIdentity"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "token.actions.githubusercontent.com:aud": "sts.amazonaws.com"
+                },
+                "StringLike": {
+                  "token.actions.githubusercontent.com:sub": {
+                    "Fn::Sub": "repo:${RepositoryName}:*"
+                  }
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "amplify.amazonaws.com"
+              },
+              "Action": [
+                "sts:AssumeRole"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "cloudformation.amazonaws.com"
+              },
+              "Action": [
+                "sts:AssumeRole"
+              ]
+            }
+          ]
+        },
+        "Description": "IAM role for Amplify deployment with GitHub OIDC authentication",
+        "MaxSessionDuration": 3600,
+        "Tags": [
+          {
+            "Key": "Environment",
+            "Value": {
+              "Ref": "Environment"
+            }
+          },
+          {
+            "Key": "Application",
+            "Value": "joseph-wambugu-portfolio"
+          },
+          {
+            "Key": "Owner",
+            "Value": "Joseph Wambugu"
+          },
+          {
+            "Key": "CostCenter",
+            "Value": "Portfolio-Website"
+          }
+        ]
+      }
+    },
+    "AmplifyDeploymentPolicy": {
+      "Type": "AWS::IAM::Policy",
+      "Properties": {
+        "PolicyName": "amplify-deployment-policy",
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AmplifyFullAccess",
+              "Effect": "Allow",
+              "Action": [
+                "amplify:*",
+                "amplifybackuptools:*"
+              ],
+              "Resource": [
+                "arn:aws:amplify:*:*:apps/*",
+                "arn:aws:amplify:*:*:apps/*/branches/*",
+                "arn:aws:amplify:*:*:apps/*/deployments/*"
+              ]
+            },
+            {
+              "Sid": "CloudFrontInvalidation",
+              "Effect": "Allow",
+              "Action": [
+                "cloudfront:CreateInvalidation",
+                "cloudfront:GetInvalidation",
+                "cloudfront:ListInvalidations"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "S3DeploymentArtifacts",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject",
+                "s3:PutObject",
+                "s3:DeleteObject",
+                "s3:ListBucket"
+              ],
+              "Resource": [
+                "arn:aws:s3:::amplify-*",
+                "arn:aws:s3:::amplify-*/*"
+              ]
+            },
+            {
+              "Sid": "Route53DNSValidation",
+              "Effect": "Allow",
+              "Action": [
+                "route53:GetChange",
+                "route53:ChangeResourceRecordSets",
+                "route53:ListResourceRecordSets"
+              ],
+              "Resource": [
+                {
+                  "Fn::If": [
+                    "HasHostedZoneId",
+                    {
+                      "Fn::Sub": "arn:aws:route53:::hostedzone/${HostedZoneId}"
+                    },
+                    {
+                      "Fn::Sub": "arn:aws:route53:::hostedzone/*"
+                    }
+                  ]
+                },
+                "arn:aws:route53:::change/*"
+              ]
+            },
+            {
+              "Sid": "ACMCertificateManagement",
+              "Effect": "Allow",
+              "Action": [
+                "acm:DescribeCertificate",
+                "acm:ListCertificates",
+                "acm:AddTagsToCertificate",
+                "acm:RemoveTagsFromCertificate"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "IAMPassRole",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": "arn:aws:iam::*:role/amplify-*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "amplify.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "S3BucketAccess",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetBucketLocation",
+                "s3:CreateBucket"
+              ],
+              "Resource": "arn:aws:s3:::amplify-*"
+            },
+            {
+              "Sid": "CloudWatchLogsAccess",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogGroup",
+                "logs:CreateLogStream",
+                "logs:PutLogEvents",
+                "logs:DescribeLogStreams"
+              ],
+              "Resource": "arn:aws:logs:*:*:log-group:/aws/amplify/*"
+            }
+          ]
+        },
+        "Roles": [
+          {
+            "Ref": "AmplifyDeploymentRole"
+          }
+        ]
+      }
+    },
+    "AmplifyReadOnlyRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "RoleName": {
+          "Fn::Sub": "amplify-read-only-role-${Environment}"
+        },
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "AWS": [
+                  {
+                    "Fn::Sub": "arn:aws:iam::${AccountID}:root"
+                  }
+                ]
+              },
+              "Action": [
+                "sts:AssumeRole"
+              ]
+            }
+          ]
+        },
+        "Description": "Read-only IAM role for monitoring and debugging Amplify deployments",
+        "MaxSessionDuration": 43200,
+        "Tags": [
+          {
+            "Key": "Environment",
+            "Value": {
+              "Ref": "Environment"
+            }
+          },
+          {
+            "Key": "Application",
+            "Value": "joseph-wambugu-portfolio"
+          },
+          {
+            "Key": "Owner",
+            "Value": "Joseph Wambugu"
+          },
+          {
+            "Key": "CostCenter",
+            "Value": "Portfolio-Website"
+          }
+        ]
+      }
+    },
+    "AmplifyReadOnlyPolicy": {
+      "Type": "AWS::IAM::Policy",
+      "Properties": {
+        "PolicyName": "amplify-read-only-policy",
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AmplifyReadOnlyAccess",
+              "Effect": "Allow",
+              "Action": [
+                "amplify:GetApp",
+                "amplify:GetBranch",
+                "amplify:GetDeployment",
+                "amplify:ListApps",
+                "amplify:ListBranches",
+                "amplify:ListDeployments"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CloudWatchLogsReadOnly",
+              "Effect": "Allow",
+              "Action": [
+                "logs:DescribeLogGroups",
+                "logs:GetLogGroupFields",
+                "logs:StartQuery",
+                "logs:StopQuery",
+                "logs:GetQueryResults",
+                "logs:GetLogEvents",
+                "logs:FilterLogEvents"
+              ],
+              "Resource": "arn:aws:logs:*:*:log-group:/aws/amplify/*"
+            },
+            {
+              "Sid": "CloudFrontReadOnly",
+              "Effect": "Allow",
+              "Action": [
+                "cloudfront:ListDistributions",
+                "cloudfront:GetDistribution",
+                "cloudfront:GetDistributionConfig"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "Route53ReadOnly",
+              "Effect": "Allow",
+              "Action": [
+                "route53:ListHostedZones",
+                "route53:GetHostedZone",
+                "route53:ListResourceRecordSets"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ACMReadOnly",
+              "Effect": "Allow",
+              "Action": [
+                "acm:ListCertificates",
+                "acm:DescribeCertificate"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "S3ReadOnly",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListBucket",
+                "s3:GetBucketLocation"
+              ],
+              "Resource": "arn:aws:s3:::amplify-*"
+            },
+            {
+              "Sid": "CloudWatchReadOnly",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:ListMetrics",
+                "cloudwatch:GetMetricData",
+                "cloudwatch:DescribeAlarms"
+              ],
+              "Resource": "*"
+            }
+          ]
+        },
+        "Roles": [
+          {
+            "Ref": "AmplifyReadOnlyRole"
+          }
+        ]
+      }
+    }
+  },
+  "Outputs": {
+    "AmplifyDeploymentRoleArn": {
+      "Description": "ARN of the Amplify Deployment Role",
+      "Value": {
+        "Fn::GetAtt": [
+          "AmplifyDeploymentRole",
+          "Arn"
+        ]
+      },
+      "Export": {
+        "Name": {
+          "Fn::Sub": "AmplifyDeploymentRoleArn-${Environment}"
+        }
+      }
+    },
+    "AmplifyReadOnlyRoleArn": {
+      "Description": "ARN of the Amplify Read-Only Role",
+      "Value": {
+        "Fn::GetAtt": [
+          "AmplifyReadOnlyRole",
+          "Arn"
+        ]
+      },
+      "Export": {
+        "Name": {
+          "Fn::Sub": "AmplifyReadOnlyRoleArn-${Environment}"
+        }
+      }
+    },
+    "AmplifyDeploymentRoleName": {
+      "Description": "Name of the Amplify Deployment Role",
+      "Value": {
+        "Ref": "AmplifyDeploymentRole"
+      }
+    },
+    "AmplifyReadOnlyRoleName": {
+      "Description": "Name of the Amplify Read-Only Role",
+      "Value": {
+        "Ref": "AmplifyReadOnlyRole"
+      }
+    }
+  }
+}
